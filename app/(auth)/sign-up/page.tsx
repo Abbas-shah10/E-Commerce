@@ -33,7 +33,6 @@ const SignUp = () => {
     formData.append("email", data.email);
     formData.append("password", data.password);
     formData.append("role", data.role || "user");
-
     try {
       const result = await signUp(null, formData);
 

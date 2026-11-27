@@ -33,6 +33,7 @@ const SignUp = () => {
     formData.append("email", data.email);
     formData.append("password", data.password);
     formData.append("role", data.role || "user");
+    console.log("FORMDATA", formData);
     try {
       const result = await signUp(null, formData);
 
@@ -45,6 +46,8 @@ const SignUp = () => {
     } catch (error) {
       setServerError("An unexpected error occurred.");
     } finally {
+      setServerError(null);
+      setServerSuccess(null);
     }
   };
 

@@ -25,6 +25,10 @@ const userSchema = new Schema(
       enum: ["user", "admin"],
       default: "user",
     },
+    emailVerified: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true },
 );

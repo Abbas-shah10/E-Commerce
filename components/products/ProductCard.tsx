@@ -49,6 +49,9 @@ export default function ProductCard({ product }: { product: ProductCardData }) {
         <h3 className="line-clamp-2 font-semibold text-slate-900">
           {product.title}
         </h3>
+        <p className="text-xs font-medium text-slate-300 ">
+          {product.description}
+        </p>
         <p className="mt-auto pt-2 text-lg font-bold text-slate-900">
           {formatPrice(product.price)}
         </p>

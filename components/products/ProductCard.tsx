@@ -3,7 +3,8 @@ import { formatPrice } from "@/lib/utils";
 
 export type ProductCardData = {
   id: string;
-  name: string;
+  title: string;
+  description: string;
   slug: string;
   price: number;
   stock: number;
@@ -24,7 +25,7 @@ export default function ProductCard({ product }: { product: ProductCardData }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={product.imageUrl}
-            alt={product.name}
+            alt={product.title}
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
@@ -46,7 +47,7 @@ export default function ProductCard({ product }: { product: ProductCardData }) {
           {product.category}
         </p>
         <h3 className="line-clamp-2 font-semibold text-slate-900">
-          {product.name}
+          {product.title}
         </h3>
         <p className="mt-auto pt-2 text-lg font-bold text-slate-900">
           {formatPrice(product.price)}

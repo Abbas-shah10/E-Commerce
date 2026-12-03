@@ -62,7 +62,8 @@ export default async function ProductsPage({
 
   const products = docs.map((p) => ({
     id: String(p._id),
-    name: p.name,
+    name: p.title,
+    description: p.description,
     slug: p.slug,
     price: p.price,
     stock: p.stock,

@@ -63,7 +63,7 @@ export default async function Navbar() {
                 </Link>
               )}
               <form action={signOutAction}>
-                <button className="rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-600">
+                <button className="rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-red-600">
                   Log out
                 </button>
               </form>

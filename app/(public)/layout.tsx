@@ -1,6 +1,8 @@
 import Footer from "@/components/layout/layout/Footer";
 import Navbar from "@/components/layout/layout/Navbar";
 
+export const dynamic = "force-dynamic";
+
 export default function PublicLayout({
   children,
 }: {

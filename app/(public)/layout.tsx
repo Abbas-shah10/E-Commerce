@@ -1,5 +1,5 @@
-import Navbar from "@/components/layout/layout/Navbar";
 import Footer from "@/components/layout/layout/Footer";
+import Navbar from "@/components/layout/layout/Navbar";
 
 export default function PublicLayout({
   children,

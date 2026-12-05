@@ -1,5 +1,6 @@
 // app/admin/page.tsx
 import Link from "next/link";
+import { connection } from "next/server";
 import { requireAdmin } from "@/lib/guards";
 import { connectDB } from "@/lib/db";
 import { formatPrice } from "@/lib/utils";
@@ -20,6 +21,7 @@ function change(current: number, previous: number) {
 }
 
 export default async function AdminDashboardPage() {
+  await connection();
   await requireAdmin();
   await connectDB();
 

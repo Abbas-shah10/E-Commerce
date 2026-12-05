@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { connection } from "next/server";
 import { requireUser } from "@/lib/guards";
 import { connectDB } from "@/lib/db";
 import { formatPrice } from "@/lib/utils";
@@ -19,6 +20,7 @@ export default async function DashboardPage({
 }: {
   searchParams: Promise<{ page?: string }>;
 }) {
+  await connection();
   const user = await requireUser();
   const params = await searchParams;
   await connectDB();

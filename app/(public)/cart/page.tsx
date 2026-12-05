@@ -9,6 +9,7 @@ import RemoveButton from "@/components/cart/RemoveButton";
 import QuantityControl from "@/components/cart/QuantityControl";
 import PlaceOrderButton from "@/components/orders/PlaceOrderButton";
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Your cart" };
 
 type PopulatedProduct = {

@@ -2,6 +2,7 @@ import { connectDB } from "@/lib/db";
 import Product from "@/models/Product";
 import ProductGrid from "@/components/products/ProductGrid";
 import Pagination from "@/components/layout/Pagination";
+import { connection } from "next/server";
 
 const PAGE_SIZE = 10;
 
@@ -15,6 +16,8 @@ export default async function ProductsPage({
     page?: string;
   }>;
 }) {
+  await connection();
+
   //1 read searchParams values
   const { q, category, sort, page } = await searchParams;
 
@@ -31,6 +34,7 @@ export default async function ProductsPage({
 
   const sortKey: SortKey = sort && sort in SORTS ? (sort as SortKey) : "newest";
 
+  await connectDB();
   const categories: string[] = (await Product.distinct("category")).sort();
   const activeCategory =
     category && categories.includes(category) ? category : undefined;
@@ -48,7 +52,6 @@ export default async function ProductsPage({
     filter.title = { $regex: safeQuery, $options: "i" };
   }
 
-  await connectDB();
   const [docs, total] = await Promise.all([
     Product.find(filter)
       .sort(SORTS[sortKey])
